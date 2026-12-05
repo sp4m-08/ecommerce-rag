@@ -1,0 +1,207 @@
+@layer tokens, base, atoms, layout, sections, scenes;
+
+@layer tokens {
+  :root {
+    --color-1: #e6e6e2;
+    --color-2: #121212;
+    --color-3: #2b48e0;
+    --color-4: #f8cc2e;
+    --color-5: #f25c1f;
+    --color-6: #ffffff;
+    --color-7: #d2d2cc;
+    --color-8: #4a4a46;
+
+    --font-1: "Playpen Sans", "Playpen Sans Fallback", system-ui, Arial, sans-serif;
+    --font-2: "Host Grotesk", "Host Grotesk Fallback", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --font-3: "Playwrite US Modern", "Segoe Script", cursive;
+    --font-display: var(--font-1);
+    --font-body: var(--font-2);
+
+    --radius-1: 999px;
+    --radius-md: 16px;
+    --radius-lg: 26px;
+
+    /* Long low shadow reserved strictly for taped captions per DESIGN.md. */
+    --shadow-1: 0 18px 34px -22px color-mix(in srgb, var(--color-2) 70%, transparent);
+    --shadow-2: 0 0 0 4px var(--color-4);
+
+    --space-1: clamp(16px, 3.2vw, 48px);
+    --space-2: clamp(56px, 8vw, 120px);
+    --nav-height: 72px;
+  }
+}
+
+@layer base {
+  @font-face {
+    font-family: "Playpen Sans Fallback";
+    src: local("Arial Black"), local("Arial-Black"), local("Arial Bold");
+    font-weight: 800 1000;
+    size-adjust: 92.3%;
+    ascent-override: 126.8%;
+    descent-override: 36.9%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: "Playpen Sans Fallback";
+    src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold");
+    font-weight: 550 799;
+    size-adjust: 102.5%;
+    ascent-override: 114.2%;
+    descent-override: 33.2%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: "Host Grotesk Fallback";
+    src: local("Arial"), local("ArialMT"), local("Helvetica");
+    font-weight: 100 549;
+    size-adjust: 104.6%;
+    ascent-override: 97.5%;
+    descent-override: 30.6%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: "Host Grotesk Fallback";
+    src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold");
+    font-weight: 550 799;
+    size-adjust: 98.6%;
+    ascent-override: 103.5%;
+    descent-override: 32.5%;
+    line-gap-override: 0%;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--color-1);
+    color: var(--color-2);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-1);
+    color: var(--color-2);
+    font-family: var(--font-2);
+    overflow-x: clip;
+  }
+
+  /* 64px faint ruled notebook grid matching the Scrawl paper ground. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--color-2) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--color-2) 6%, transparent) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  ul,
+  ol,
+  figure,
+  blockquote {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a,
+  button,
+  summary,
+  label,
+  select {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  textarea:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-3);
+    outline-offset: 3px;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .skip {
+    position: fixed;
+    left: 12px;
+    top: 12px;
+    z-index: 120;
+    transform: translateY(-180%);
+    background: var(--color-2);
+    color: var(--color-6);
+    padding: 12px 18px;
+    border-radius: var(--radius-1);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .skip:focus-visible {
+    transform: none;
+  }
+}

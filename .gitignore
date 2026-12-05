@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+apps/web/dist/
+*.tsbuildinfo
+*.egg-info/
+.DS_Store
+Thumbs.db

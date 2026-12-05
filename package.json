@@ -1,0 +1,9 @@
+{
+  "name": "ecommerce-platform",
+  "private": true,
+  "packageManager": "pnpm@10.6.2",
+  "scripts": {
+    "typecheck": "pnpm --recursive run typecheck"
+  }
+}
+
